@@ -25,7 +25,7 @@
       <p id="setup-error" class="error" hidden>That link is missing a valid segment length. Set the segment up again.</p>
 
       <label for="name">Segment name <span class="muted">(optional)</span></label>
-      <input id="name" name="n" type="text" maxlength="60" placeholder="e.g. Park Loop">
+      <input id="name" name="n" type="text" maxlength="60">
 
       <label for="strava">Strava segment link <span class="muted">(optional)</span></label>
       <input id="strava" name="s" type="text" inputmode="url">
@@ -43,8 +43,8 @@
       <fieldset class="plain">
         <legend>Segment type</legend>
         <div class="seg wide">
-          <label><input type="radio" name="t" value="loop" checked><span>⇄ Loop</span></label>
-          <label><input type="radio" name="t" value="ob"><span>→ Out &amp; Back</span></label>
+          <label><input type="radio" name="t" value="loop" checked><span>↻ Loop</span></label>
+          <label><input type="radio" name="t" value="ob"><span>⇄ Out &amp; Back</span></label>
         </div>
       </fieldset>
       <p class="muted small hint">Out &amp; Back doubles the distance, because you have to get back to the start after every effort.</p>
