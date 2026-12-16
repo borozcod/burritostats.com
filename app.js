@@ -108,13 +108,6 @@ if (typeof document !== "undefined") {
     })
     update()
 
-    $("copy").addEventListener("click", function () {
-      navigator.clipboard.writeText(location.href).then(function () {
-        $("copy").textContent = "Copied!"
-        setTimeout(function () { $("copy").textContent = "Copy link" }, 1500)
-      })
-    })
-
     $("print").addEventListener("click", function () {
       var qr = qrcode(0, "M")
       qr.addData(location.href) // href is percent-encoded ASCII, which the library's default byte mode handles
