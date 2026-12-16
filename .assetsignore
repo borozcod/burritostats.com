@@ -1,0 +1,8 @@
+.git
+.github
+.claude
+.gitignore
+.assetsignore
+wrangler.jsonc
+test.js
+README.md

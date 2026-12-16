@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Legend Calculator</title>
+  <meta name="description" content="Count how many efforts you need to become a Strava Local Legend">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Local Legend Calculator</h1>
+
+    <!-- Setup page: shown when the URL has no segment -->
+    <form id="setup" class="card" hidden>
+      <h2>Set up a segment</h2>
+      <p class="muted">Enter the segment once. You'll get a link to share with other runners.</p>
+      <p id="setup-error" class="error" hidden>That link is missing a valid segment length. Set the segment up again.</p>
+
+      <label for="name">Segment name <span class="muted">(optional)</span></label>
+      <input id="name" name="n" type="text" maxlength="60" placeholder="e.g. Park Loop">
+
+      <label for="strava">Strava segment link <span class="muted">(optional)</span></label>
+      <input id="strava" name="s" type="text" inputmode="url">
+
+      <label for="length">Segment length</label>
+      <div class="row">
+        <input id="length" name="d" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. 1.25">
+        <fieldset class="seg">
+          <legend class="sr-only">Unit</legend>
+          <label><input type="radio" name="u" value="mi" checked><span>mi</span></label>
+          <label><input type="radio" name="u" value="km"><span>km</span></label>
+        </fieldset>
+      </div>
+
+      <fieldset class="plain">
+        <legend>Segment type</legend>
+        <div class="seg wide">
+          <label><input type="radio" name="t" value="loop" checked><span>⇄ Loop</span></label>
+          <label><input type="radio" name="t" value="ob"><span>→ Out &amp; Back</span></label>
+        </div>
+      </fieldset>
+      <p class="muted small hint">Out &amp; Back doubles the distance, because you have to get back to the start after every effort.</p>
+
+      <button type="submit" class="primary">Create segment link</button>
+    </form>
+
+    <!-- Segment page: shown when the URL has ?d=…&u=…&t=… -->
+    <section id="segment" hidden>
+      <div class="card">
+        <h2 id="seg-name"></h2>
+        <p id="seg-info" class="muted"></p>
+
+        <div class="panel">
+          <div class="grid2">
+            <div>
+              <label for="mine">Your efforts</label>
+              <input id="mine" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter your efforts">
+            </div>
+            <div>
+              <label for="target">Target efforts</label>
+              <input id="target" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter target">
+            </div>
+          </div>
+          <p class="muted small">On the segment's Strava page, look under "Your Efforts" for your count over the last 90 days. The target is the current Local Legend's count.</p>
+
+          <div class="result">
+            <div class="between"><span>Efforts to go:</span><strong id="to-go">0</strong></div>
+            <div class="between"><span>Distance to cover:</span><strong id="dist">0.00 mi</strong></div>
+            <button id="unit-swap" type="button" class="link">Show in km</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="copy" type="button">Copy link</button>
+        <button id="print" type="button">Print QR code</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="feedback" href="https://github.com/borozcod/burritostats.com/issues/new?template=feedback.yml" target="_blank" rel="noopener">Send feedback</a>
+    Made with <span aria-label="love">❤️</span>
+  </footer>
+
+  <!-- Print-only QR sheet, filled in when "Print QR code" is clicked -->
+  <div id="print-sheet" aria-hidden="true">
+    <h1 id="print-name"></h1>
+    <p id="print-info"></p>
+    <div id="qr"></div>
+    <p>Scan to count your efforts to Local Legend</p>
+  </div>
+
+  <script src="/qrcode.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

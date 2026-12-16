@@ -1,0 +1,26 @@
+name: Feedback
+description: Report a problem or suggest an idea for burritostats.com
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback?
+      options:
+        - Something is broken
+        - Idea or request
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What happened, or what would you like? For a problem, say what you expected to see.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Segment link
+      description: Optional. Paste the burritostats.com link for the segment you were using.
