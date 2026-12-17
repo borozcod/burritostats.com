@@ -117,8 +117,6 @@ footer a.feedback:hover { border-color: var(--ink); color: var(--ink); text-deco
   #qr svg { width: 4in; height: 4in; margin: 24px auto; display: block; }
 }
 
-#seg-name a { color: inherit; text-decoration: none; }
-#seg-name a:hover { color: var(--orange); text-decoration: underline; }
 .how { margin-top: 12px; color: var(--muted); }
 .how summary { cursor: pointer; list-style: none; width: fit-content; padding: 2px 8px; border: 1px solid #d1d5db; }
 .how summary::-webkit-details-marker { display: none; }

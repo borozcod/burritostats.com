@@ -18,15 +18,12 @@
   <main>
     <!-- Setup page: shown when the URL has no segment -->
     <form id="setup" class="card" hidden>
-      <h2>Set up a segment</h2>
+      <h2>Set up a segment calculator</h2>
       <p class="muted">Enter the segment once. You'll get a link to share with other runners.</p>
       <p id="setup-error" class="error" hidden>That link is missing a valid segment length. Set the segment up again.</p>
 
-      <label for="name">Segment name <span class="muted">(optional)</span></label>
-      <input id="name" name="n" type="text" maxlength="60">
-
-      <label for="strava">Segment link <span class="muted">(optional)</span></label>
-      <input id="strava" name="s" type="text" inputmode="url">
+      <label for="name">Segment name</label>
+      <input id="name" name="n" type="text" maxlength="60" required pattern=".*\S.*">
 
       <label for="length">Segment length</label>
       <div class="row">

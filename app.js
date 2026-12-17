@@ -13,15 +13,7 @@ function parseSegment(search) {
     u: p.get("u") === "km" ? "km" : "mi",
     t: p.get("t") === "ob" ? "ob" : "loop",
     n: (p.get("n") || "").trim(),
-    s: stravaId(p.get("s")),
   }
-}
-
-// Pulls the segment ID out of a Strava segment link or a bare ID. "" when there is none.
-// Only the ID goes in the URL, so the page can only ever link to strava.com.
-function stravaId(text) {
-  var m = String(text || "").trim().match(/^(\d+)$|strava\.com\/segments\/(\d+)/)
-  return m ? m[1] || m[2] : ""
 }
 
 function convert(value, from, to) {
@@ -40,7 +32,7 @@ function describe(seg) {
   return seg.d + " " + seg.u + " · " + (seg.t === "ob" ? "Out & Back" : "Loop")
 }
 
-if (typeof module !== "undefined") module.exports = { parseSegment: parseSegment, stravaId: stravaId, convert: convert, calc: calc }
+if (typeof module !== "undefined") module.exports = { parseSegment: parseSegment, convert: convert, calc: calc }
 
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id) }
@@ -50,39 +42,19 @@ if (typeof document !== "undefined") {
     var form = $("setup")
     form.hidden = false
     if (location.search) $("setup-error").hidden = false
-    $("strava").addEventListener("input", function () { $("strava").setCustomValidity("") })
     form.addEventListener("submit", function (e) {
       e.preventDefault()
       var data = new FormData(form)
       var q = new URLSearchParams({ d: String(Number(data.get("d"))), u: data.get("u"), t: data.get("t") })
       var n = String(data.get("n") || "").trim()
       if (n) q.set("n", n)
-      var link = String(data.get("s") || "").trim()
-      if (link) {
-        var id = stravaId(link)
-        if (!id) {
-          $("strava").setCustomValidity("Paste the segment link, or just the segment number.")
-          $("strava").reportValidity()
-          return
-        }
-        q.set("s", id)
-      }
       location.search = q.toString()
     })
   } else {
     $("segment").hidden = false
     var title = seg.n || "Segment"
     document.title = title + " · Burrito Stats"
-    if (seg.s) {
-      var a = document.createElement("a")
-      a.href = "https://www.strava.com/segments/" + seg.s
-      a.target = "_blank"
-      a.rel = "noopener"
-      a.textContent = title + " ↗"
-      $("seg-name").appendChild(a)
-    } else {
-      $("seg-name").textContent = title
-    }
+    $("seg-name").textContent = title
     $("seg-info").textContent = describe(seg)
 
     // Saved per segment URL, on this device only.
