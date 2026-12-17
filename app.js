@@ -11,7 +11,7 @@ function parseSegment(search) {
   return {
     d: d,
     u: p.get("u") === "km" ? "km" : "mi",
-    t: p.get("t") === "ob" ? "ob" : "loop",
+    t: p.get("t") === "ow" || p.get("t") === "ob" ? "ow" : "loop", // "ob" = links made before One-way, same math
     n: (p.get("n") || "").trim(),
   }
 }
@@ -24,12 +24,12 @@ function convert(value, from, to) {
 // Efforts still needed, and the distance that takes in the display unit.
 function calc(seg, mine, target, showUnit) {
   var toGo = Math.max(0, (parseInt(target, 10) || 0) - (parseInt(mine, 10) || 0))
-  var perEffort = convert(seg.d, seg.u, showUnit) * (seg.t === "ob" ? 2 : 1)
+  var perEffort = convert(seg.d, seg.u, showUnit) * (seg.t === "ow" ? 2 : 1)
   return { toGo: toGo, distance: toGo * perEffort }
 }
 
 function describe(seg) {
-  return seg.d + " " + seg.u + " · " + (seg.t === "ob" ? "Out & Back" : "Loop")
+  return seg.d + " " + seg.u + " · " + (seg.t === "ow" ? "One-way" : "Loop")
 }
 
 if (typeof module !== "undefined") module.exports = { parseSegment: parseSegment, convert: convert, calc: calc }
