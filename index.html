@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Legend Calculator</title>
-  <meta name="description" content="Count how many efforts you need to become a Strava Local Legend">
+  <title>Burrito Stats - Segment Effort Calculator</title>
+  <meta name="description" content="Count how many segment efforts you need to reach your goal">
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -16,8 +16,6 @@
 </head>
 <body>
   <main>
-    <h1>Local Legend Calculator</h1>
-
     <!-- Setup page: shown when the URL has no segment -->
     <form id="setup" class="card" hidden>
       <h2>Set up a segment</h2>
@@ -27,7 +25,7 @@
       <label for="name">Segment name <span class="muted">(optional)</span></label>
       <input id="name" name="n" type="text" maxlength="60">
 
-      <label for="strava">Strava segment link <span class="muted">(optional)</span></label>
+      <label for="strava">Segment link <span class="muted">(optional)</span></label>
       <input id="strava" name="s" type="text" inputmode="url">
 
       <label for="length">Segment length</label>
@@ -57,6 +55,14 @@
       <div class="card">
         <h2 id="seg-name"></h2>
         <p id="seg-info" class="muted"></p>
+        <details class="how small">
+          <summary>How to use this</summary>
+          <ol>
+            <li>Open the segment in your running app and find your effort count under "Your Efforts".</li>
+            <li>Pick a target: the count of the runner just ahead of you, or whoever you want to beat.</li>
+            <li>Enter both numbers to see how many efforts and how much distance you have left.</li>
+          </ol>
+        </details>
 
         <div class="panel">
           <div class="grid2">
@@ -69,7 +75,6 @@
               <input id="target" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter target">
             </div>
           </div>
-          <p class="muted small">On the segment's Strava page, look under "Your Efforts" for your count over the last 90 days. The target is the current Local Legend's count.</p>
 
           <div class="result">
             <div class="between"><span>Efforts to go:</span><strong id="to-go">0</strong></div>
@@ -94,7 +99,7 @@
     <h1 id="print-name"></h1>
     <p id="print-info"></p>
     <div id="qr"></div>
-    <p>Scan to count your efforts to Local Legend</p>
+    <p>Scan to count the efforts you need to reach your goal</p>
   </div>
 
   <script src="/qrcode.js"></script>

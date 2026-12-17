@@ -1,4 +1,4 @@
-// Local Legend calculator. No build step: loaded directly by index.html.
+// Segment effort calculator. No build step: loaded directly by index.html.
 // Pure functions first (tested in test.js), DOM wiring below.
 
 var KM_PER_MI = 1.609344
@@ -61,7 +61,7 @@ if (typeof document !== "undefined") {
       if (link) {
         var id = stravaId(link)
         if (!id) {
-          $("strava").setCustomValidity("Paste a link like strava.com/segments/12345, or just the segment number.")
+          $("strava").setCustomValidity("Paste the segment link, or just the segment number.")
           $("strava").reportValidity()
           return
         }
@@ -72,7 +72,7 @@ if (typeof document !== "undefined") {
   } else {
     $("segment").hidden = false
     var title = seg.n || "Segment"
-    document.title = title + " · Local Legend Calculator"
+    document.title = title + " · Burrito Stats"
     if (seg.s) {
       var a = document.createElement("a")
       a.href = "https://www.strava.com/segments/" + seg.s
